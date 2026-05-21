@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocuSign Customer Roundtable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Baloo+2:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ds-purple:#4B00ED;
+    --ds-purple-deep:#2D0091;
+    --ds-coral:#FF5252;
+    --ds-cream:#F7F0EB;
+    --ds-cream-2:#EFE5DC;
+    --ink:#0A0A0A;
+    --cc-green:#1A9641;
+    --cc-green-deep:#127032;
+    --cc-red:#E2231A;
+    --line:rgba(10,10,10,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Sora',sans-serif;
+    background:var(--ds-cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* grain */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .poster{max-width:1100px;margin:0 auto;padding:0 22px 80px;position:relative}
+
+  /* ===== floating decorative shapes ===== */
+  .blob{position:absolute;z-index:0;pointer-events:none}
+  .blob.coral{width:340px;height:340px;border-radius:50% 50% 50% 0;background:var(--ds-coral);top:-40px;right:-120px;opacity:.85;filter:blur(0);animation:float1 14s ease-in-out infinite}
+  .blob.purple{width:240px;height:240px;background:var(--ds-purple);top:520px;left:-140px;border-radius:30px;transform:rotate(18deg);opacity:.9;animation:float2 18s ease-in-out infinite}
+  .blob.green{width:160px;height:160px;background:var(--cc-green);border-radius:50%;bottom:120px;right:-60px;opacity:.85;animation:float1 16s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(8deg)}}
+  @keyframes float2{0%,100%{transform:translateY(0) rotate(18deg)}50%{transform:translateY(34px) rotate(10deg)}}
+
+  /* ===== top brand bar ===== */
+  .brandbar{
+    position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;
+    gap:18px;padding:26px 0 18px;flex-wrap:wrap;
+  }
+  .logo-wrap{display:flex;align-items:center;gap:14px}
+  .collab{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(10,10,10,.55);white-space:nowrap}
+  .ds-logo{display:flex;align-items:center;gap:14px}
+  .ds-logo .word{font-family:'Sora';font-weight:700;font-size:34px;letter-spacing:-.02em}
+  .cc-logo{display:flex;align-items:center;gap:11px}
+  .cc-mark{width:50px;height:50px;background:var(--cc-green);display:flex;align-items:center;justify-content:center;border-radius:3px}
+  .cc-mark svg{width:40px;height:40px}
+  .cc-text{line-height:.98;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:19px;color:var(--ink);letter-spacing:0}
+  .cc-text .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cc-red);margin-left:6px;vertical-align:baseline}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;z-index:5;padding:34px 0 20px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--ds-cream);
+    font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    padding:9px 16px;border-radius:40px;margin-bottom:26px;
+  }
+  .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--ds-coral);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,82,82,.7)}50%{box-shadow:0 0 0 7px rgba(255,82,82,0)}}
+
+  h1.title{
+    font-family:'Fraunces';font-weight:600;line-height:.95;letter-spacing:-.02em;
+    font-size:clamp(44px,8.4vw,96px);max-width:14ch;
+  }
+  h1.title .ink{color:var(--ink)}
+  h1.title .accent{color:var(--ds-purple);font-style:italic;position:relative}
+  h1.title .underline{position:relative}
+  h1.title .underline::after{
+    content:"";position:absolute;left:0;bottom:.08em;width:100%;height:.12em;
+    background:var(--ds-coral);transform:scaleX(0);transform-origin:left;border-radius:4px;
+    animation:draw 1s .7s forwards cubic-bezier(.2,.7,.3,1);
+  }
+  @keyframes draw{to{transform:scaleX(1)}}
+
+  .lede{margin-top:24px;font-size:clamp(15px,1.7vw,18px);max-width:46ch;color:rgba(10,10,10,.72);font-weight:400;line-height:1.5}
+
+  /* ===== detail chips ===== */
+  .details{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .chip{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;min-width:150px;
+    position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+  }
+  .chip:hover{transform:translateY(-5px);box-shadow:0 18px 40px -22px rgba(10,10,10,.4)}
+  .chip .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(10,10,10,.5);font-weight:600}
+  .chip .v{font-family:'Sora';font-weight:700;font-size:19px;margin-top:6px}
+  .chip .bar{position:absolute;left:0;top:0;bottom:0;width:5px}
+  .chip.date .bar{background:var(--ds-purple)}
+  .chip.time .bar{background:var(--ds-coral)}
+  .chip.venue .bar{background:var(--cc-green)}
+
+  /* ===== theme banner ===== */
+  .theme{
+    position:relative;z-index:5;margin:60px 0;background:var(--ink);color:var(--ds-cream);
+    border-radius:28px;padding:48px 44px;overflow:hidden;
+  }
+  .theme::before{content:"";position:absolute;width:300px;height:300px;background:var(--ds-purple);border-radius:50% 50% 0 50%;top:-120px;right:-80px;opacity:.55}
+  .theme::after{content:"";position:absolute;width:160px;height:160px;background:var(--ds-coral);border-radius:50%;bottom:-70px;right:160px;opacity:.5}
+  .theme .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ds-coral);font-weight:600}
+  .theme h2{font-family:'Fraunces';font-weight:500;font-size:clamp(24px,3.6vw,40px);line-height:1.12;margin-top:14px;max-width:18ch;position:relative;z-index:2}
+
+  /* ===== section heading ===== */
+  .sec-head{position:relative;z-index:5;display:flex;align-items:baseline;gap:16px;margin:0 0 30px}
+  .sec-head .num{font-family:'Fraunces';font-style:italic;color:var(--ds-purple);font-size:30px}
+  .sec-head h3{font-family:'Sora';font-weight:700;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em}
+
+  /* ===== AGENDA timeline ===== */
+  .agenda{position:relative;z-index:5}
+  .progress-wrap{height:6px;background:var(--ds-cream-2);border-radius:10px;margin-bottom:6px;overflow:hidden}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--ds-purple),var(--ds-coral));border-radius:10px;transition:width .4s ease}
+  .progress-cap{font-size:12px;color:rgba(10,10,10,.5);margin-bottom:26px;letter-spacing:.04em}
+
+  .timeline{position:relative;margin-left:6px}
+  .timeline::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .item{position:relative;padding:0 0 14px 50px;}
+  .node{
+    position:absolute;left:4px;top:20px;width:20px;height:20px;border-radius:50%;
+    background:var(--ds-cream);border:3px solid var(--ds-purple);z-index:2;transition:.35s;
+  }
+  .item.break .node{border-color:var(--ds-coral)}
+  .item.meal .node{border-color:var(--cc-green)}
+  .item.active .node{transform:scale(1.35);box-shadow:0 0 0 6px rgba(75,0,237,.14)}
+  .item.break.active .node{box-shadow:0 0 0 6px rgba(255,82,82,.16)}
+  .item.meal.active .node{box-shadow:0 0 0 6px rgba(26,150,65,.16)}
+
+  .row{
+    background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;
+  }
+  .row:hover{transform:translateX(6px);box-shadow:0 16px 36px -24px rgba(10,10,10,.45);border-color:transparent}
+  .row-head{display:flex;align-items:center;gap:18px;padding:18px 22px}
+  .time-tag{
+    font-family:'Sora';font-weight:700;font-size:13px;letter-spacing:.01em;color:var(--ds-purple);
+    background:rgba(75,0,237,.07);padding:7px 12px;border-radius:10px;white-space:nowrap;min-width:138px;text-align:center;
+  }
+  .item.break .time-tag{color:var(--ds-coral);background:rgba(255,82,82,.09)}
+  .item.meal .time-tag{color:var(--cc-green-deep);background:rgba(26,150,65,.1)}
+  .sess{font-weight:600;font-size:clamp(15px,1.7vw,17px);flex:1;line-height:1.3}
+  .toggle{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s;font-size:18px;color:rgba(10,10,10,.6)}
+  .row[aria-expanded="true"] .toggle{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+  .row-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .row-body .inner{padding:0 22px 20px 22px;color:rgba(10,10,10,.7);font-size:14.5px;line-height:1.6}
+  .row-body .inner .tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ds-purple);margin-bottom:8px}
+  .item.break .tag{color:var(--ds-coral)} .item.meal .tag{color:var(--cc-green-deep)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== discussion grid ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;position:relative;z-index:5}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px;position:relative;overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover{transform:translateY(-6px)}
+  .card .ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:rgba(75,0,237,.08)}
+  .card:nth-child(3n+2) .ico{background:rgba(255,82,82,.1)}
+  .card:nth-child(3n) .ico{background:rgba(26,150,65,.1)}
+  .card svg{width:24px;height:24px}
+  .card h4{font-size:16px;font-weight:600;line-height:1.3}
+  .card .sweep{position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:rgba(75,0,237,.05);transition:.4s}
+  .card:hover .sweep{transform:scale(1.6)}
+
+  /* ===== audience strip ===== */
+  .aud{position:relative;z-index:5;margin-top:34px;background:linear-gradient(120deg,var(--ds-purple),var(--ds-purple-deep));color:#fff;border-radius:24px;padding:38px 36px;overflow:hidden}
+  .aud::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50% 0 50% 50%;background:var(--ds-coral);opacity:.35}
+  .aud .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;font-weight:600}
+  .aud-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:2}
+  .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:9px 16px;border-radius:30px;font-size:14px;font-weight:500;backdrop-filter:blur(4px)}
+
+  /* ===== CTA ===== */
+  .cta{position:relative;z-index:5;margin-top:40px;text-align:center;padding:50px 20px}
+  .cta h3{font-family:'Fraunces';font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.05;max-width:16ch;margin:0 auto}
+  .cta p{margin-top:14px;color:rgba(10,10,10,.6);font-size:15px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--ink);color:var(--ds-cream);
+    text-decoration:none;font-weight:600;font-size:16px;padding:16px 30px;border-radius:40px;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px -16px rgba(10,10,10,.6)}
+  .btn .arrow{transition:transform .3s}
+  .btn:hover .arrow{transform:translateX(5px)}
+
+  footer{position:relative;z-index:5;text-align:center;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);color:rgba(10,10,10,.5);font-size:13px}
+  footer strong{color:var(--ink)}
+
+  @media(max-width:620px){
+    .row-head{flex-wrap:wrap;gap:10px}
+    .time-tag{min-width:0}
+    .sess{flex-basis:100%;order:3}
+    .blob{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob coral"></div>
+<div class="blob purple"></div>
+<div class="blob green"></div>
+
+<div class="poster">
+
+  <!-- BRAND BAR -->
+  <div class="brandbar">
+    <div class="ds-logo">
+      <!-- DocuSign mark -->
+      <svg width="46" height="46" viewBox="0 0 100 100" aria-label="DocuSign">
+        <path d="M40 10 H64 a23 23 0 0 1 0 46 H40 Z" fill="#FF5252"/>
+        <rect x="12" y="42" width="44" height="44" rx="3" fill="#4B00ED"/>
+        <path d="M30 30 H56 L70 44 V64 H30 Z" fill="#0A0A0A"/>
+      </svg>
+      <span class="word">docusign</span>
+    </div>
+
+    <span class="collab">— in collaboration with —</span>
+
+    <div class="cc-logo">
+      <div class="cc-mark">
+        <svg viewBox="0 0 100 100" aria-label="Computer Centre">
+          <!-- two overlapping script C monograms -->
+          <text x="14" y="76" font-family="'Fraunces',serif" font-style="italic" font-weight="600" font-size="86" fill="#ffffff">C</text>
+          <text x="42" y="76" font-family="'Fraunces',serif" font-style="italic" font-weight="600" font-size="86" fill="#ffffff">C</text>
+        </svg>
+      </div>
+      <div class="cc-text">Computer<br>Centre<span class="dot"></span></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow"><span class="pulse"></span> Customer Roundtable · Tanzania</div>
+    <h1 class="title">
+      <span class="ink">The future of</span><br>
+      <span class="accent underline">agreements</span> <span class="ink">is</span><br>
+      <span class="ink">already</span> <span class="accent">signed.</span>
+    </h1>
+    <p class="lede">Join a focused half-day session on accelerating secure, paperless business processes — live demos, real use cases, and direct conversation with the people building digital agreement workflows.</p>
+
+    <div class="details">
+      <div class="chip date"><div class="bar"></div><div class="k">Date</div><div class="v">02 June 2026</div></div>
+      <div class="chip time"><div class="bar"></div><div class="k">Time</div><div class="v">10:00 – 14:00</div></div>
+      <div class="chip venue"><div class="bar"></div><div class="k">Venue</div><div class="v">Computer Centre Premises</div></div>
+    </div>
+  </section>
+
+  <!-- THEME -->
+  <section class="theme reveal">
+    <div class="lbl">Theme</div>
+    <h2>“Accelerating Secure Digital Business Processes with DocuSign”</h2>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="agenda reveal">
+    <div class="sec-head"><span class="num">01</span><h3>The Agenda</h3></div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="pbar"></div></div>
+    <div class="progress-cap"><span id="pcount">0</span> of 10 sessions opened · tap any session to expand</div>
+
+    <div class="timeline" id="timeline">
+      <!-- items injected by JS -->
+    </div>
+  </section>
+
+  <!-- KEY DISCUSSION -->
+  <section style="margin-top:60px" class="reveal">
+    <div class="sec-head"><span class="num">02</span><h3>Key Discussion Areas</h3></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta reveal">
+    <h3>Reserve your seat at the table.</h3>
+    <p>Limited spaces · Confirm your attendance with Computer Centre Tanzania</p>
+    <a class="btn" href="https://forms.cloud.microsoft/r/8XLkEzmhz7?origin=lprLink" target="_blank" rel="noopener">Confirm Attendance <span class="arrow">→</span></a>
+  </section>
+
+  <footer>
+    Hosted by <strong>Computer Centre Tanzania</strong> in collaboration with <strong>DocuSign</strong> · 02 June 2026
+  </footer>
+
+</div>
+
+<script>
+  /* ---------- AGENDA DATA ---------- */
+  const agenda = [
+    {t:"10:00 – 10:20", s:"Registration & Networking Coffee", type:"break",
+     d:"Arrive, collect your badge and settle in. An informal chance to connect with fellow attendees over coffee before the sessions begin."},
+    {t:"10:20 – 10:30", s:"Opening Remarks & Welcome Note", type:"",
+     tag:"Computer Centre Tanzania",
+     d:"A warm welcome from Computer Centre Tanzania, setting the tone and goals for the roundtable."},
+    {t:"10:30 – 11:00", s:"The Future of Digital Agreements & Paperless Transformation", type:"",
+     d:"A forward look at how organisations are moving away from paper toward secure, fully digital agreement workflows — and what that shift unlocks."},
+    {t:"11:00 – 11:40", s:"DocuSign Solutions Overview & Live Demonstration", type:"",
+     tag:"Live Demo",
+     d:"A guided walkthrough of the DocuSign platform with a real, hands-on demonstration of e-signature and agreement workflows in action."},
+    {t:"11:40 – 11:55", s:"Coffee Break & Networking", type:"break",
+     d:"A short refresh and an opportunity for open conversation."},
+    {t:"11:55 – 12:25", s:"Enhancing Compliance, Security & Workflow Efficiency", type:"",
+     d:"How DocuSign strengthens audit readiness, security and compliance while streamlining the way work moves through your organisation."},
+    {t:"12:25 – 12:45", s:"Real Business Use Cases & Industry Applications", type:"",
+     d:"Practical examples across industries — showing where digital agreements deliver the most measurable impact."},
+    {t:"12:45 – 13:05", s:"Interactive Q&A Session with Customers", type:"",
+     tag:"Open Floor",
+     d:"Bring your questions. An open discussion to address specific scenarios and challenges from the room."},
+    {t:"13:05 – 13:20", s:"Networking Session & One-on-One Discussions", type:"break",
+     d:"Dedicated time for direct, one-on-one conversations with the DocuSign and Computer Centre teams."},
+    {t:"13:20 – 14:00", s:"Lunch & Closing", type:"meal",
+     d:"Closing remarks followed by a networking lunch to wrap up the day."},
+  ];
+
+  const tl = document.getElementById('timeline');
+  agenda.forEach((a,i)=>{
+    const item = document.createElement('div');
+    item.className = 'item ' + a.type;
+    item.innerHTML = `
+      <div class="node"></div>
+      <div class="row" role="button" tabindex="0" aria-expanded="false" data-i="${i}">
+        <div class="row-head">
+          <span class="time-tag">${a.t}</span>
+          <span class="sess">${a.s}</span>
+          <span class="toggle">+</span>
+        </div>
+        <div class="row-body"><div class="inner">${a.tag?`<span class="tag">${a.tag}</span><br>`:''}${a.d}</div></div>
+      </div>`;
+    tl.appendChild(item);
+  });
+
+  const opened = new Set();
+  function updateProgress(){
+    const pct = (opened.size/agenda.length)*100;
+    document.getElementById('pbar').style.width = pct + '%';
+    document.getElementById('pcount').textContent = opened.size;
+  }
+
+  document.querySelectorAll('.row').forEach(row=>{
+    const toggle = ()=>{
+      const body = row.querySelector('.row-body');
+      const open = row.getAttribute('aria-expanded')==='true';
+      const i = row.dataset.i;
+      if(open){
+        body.style.maxHeight = 0;
+        row.setAttribute('aria-expanded','false');
+        row.closest('.item').classList.remove('active');
+        opened.delete(i);
+      }else{
+        body.style.maxHeight = body.scrollHeight + 'px';
+        row.setAttribute('aria-expanded','true');
+        row.closest('.item').classList.add('active');
+        opened.add(i);
+      }
+      updateProgress();
+    };
+    row.addEventListener('click',toggle);
+    row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  });
+
+  /* ---------- DISCUSSION CARDS ---------- */
+  const discussion = [
+    {h:"Digital transformation & paperless operations", p:"M4 4h16v16H4z M9 9h6 M9 13h6"},
+    {h:"Secure electronic signatures & approvals", p:"M5 12l4 4L19 6"},
+    {h:"Contract lifecycle management", p:"M6 3h9l3 3v15H6z M9 12h6 M9 16h4"},
+    {h:"Workflow automation", p:"M12 2v6 M12 16v6 M4 12h6 M16 12h4 M6 6l3 3 M15 15l3 3"},
+    {h:"Compliance & audit readiness", p:"M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"},
+    {h:"Faster customer & internal approvals", p:"M13 2L4 14h6l-1 8 9-12h-6z"},
+    {h:"Integration with enterprise systems", p:"M3 7h7v7H3z M14 10h7v7h-7z M10 11h4"},
+  ];
+  const grid = document.getElementById('grid');
+  discussion.forEach(c=>{
+    const el = document.createElement('div');
+    el.className='card';
+    el.innerHTML = `
+      <div class="sweep"></div>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${c.p}"/></svg></div>
+      <h4>${c.h}</h4>`;
+    grid.appendChild(el);
+  });
+  // color the icon strokes per palette
+  document.querySelectorAll('.card').forEach((card,i)=>{
+    const svg=card.querySelector('svg');
+    const colors=['#4B00ED','#FF5252','#1A9641'];
+    svg.style.color = colors[i%3];
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.08, rootMargin:"0px 0px -8% 0px"});
+  reveals.forEach(el=>io.observe(el));
+  // Safety net: if anything is already on-screen at load (or observer is delayed), reveal it.
+  function failsafe(){
+    reveals.forEach(el=>{
+      const r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  }
+  window.addEventListener('load', ()=>setTimeout(failsafe,200));
+  window.addEventListener('scroll', failsafe, {passive:true});
+</script>
+</body>
+</html>
